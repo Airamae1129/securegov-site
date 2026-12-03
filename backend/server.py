@@ -126,7 +126,7 @@ async def create_demo_request(input: DemoRequestCreate):
         raise HTTPException(status_code=422, detail="GDPR consent is required")
     req = DemoRequest(**input.model_dump(exclude={"consent"}))
     await db.demo_requests.insert_one(req.model_dump())
-    return DemoRequestResponse(id=req.id, message="Thanks — the CyberHealth team will be in touch within one business day.")
+    return DemoRequestResponse(id=req.id, message="Thanks — the Cyberhealth team will be in touch within one business day.")
 
 
 @api_router.post("/support-messages", response_model=SupportMessageResponse, status_code=201)
@@ -139,7 +139,7 @@ async def create_support_message(input: SupportMessageCreate):
     first = msg.name.split()[0]
     return SupportMessageResponse(
         id=msg.id,
-        message=f"Thanks {first} — your message is with the CyberHealth team. Someone will reply here and to {msg.email} within one working day.",
+        message=f"Thanks {first} — your message is with the Cyberhealth team. Someone will reply here and to {msg.email} within one working day.",
         thread_token=token,
     )
 

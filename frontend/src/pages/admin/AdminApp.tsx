@@ -66,7 +66,7 @@ function AdminShell({ user }: { user: StaffUser }) {
           <div className="flex items-center gap-2.5">
             <Logo variant="white" withWordmark={false} className="[&_svg]:h-8 [&_svg]:w-8" />
             <div className="leading-tight">
-              <p className="font-heading text-[15px] font-extrabold tracking-[0.12em] text-white">SECUREGOV</p>
+              <p className="font-heading text-[17px] font-extrabold tracking-tight text-white">SecureGov</p>
               <p className="font-mono text-[10px] tracking-[0.24em] text-sg-violet-400">ADMIN</p>
             </div>
           </div>

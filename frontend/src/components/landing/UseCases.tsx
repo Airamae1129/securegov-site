@@ -13,8 +13,8 @@ export function UseCases() {
       <div className="mx-auto max-w-[1320px] px-5 md:px-8">
         <SectionHeading
           eyebrow="USE CASES"
-          title="Real problems. Solved in weeks, not quarters."
-          sub="Tap a card to see how SecureGov handles it."
+          title="Real problems. Clear answers, fast."
+          sub="Select a scenario to see how SecureGov handles it."
         />
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {useCases.map((u, i) => {

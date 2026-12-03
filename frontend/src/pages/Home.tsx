@@ -17,7 +17,6 @@ import { UseCases } from "@/components/landing/UseCases";
 import { SecurityTrust } from "@/components/landing/SecurityTrust";
 import { Pricing } from "@/components/landing/Pricing";
 import { CtaSection } from "@/components/landing/CtaSection";
-import { Roadmap } from "@/components/landing/Roadmap";
 import { Footer } from "@/components/landing/Footer";
 import { CookieBanner } from "@/components/landing/CookieBanner";
 import { SupportChat } from "@/components/landing/SupportChat";
@@ -60,7 +59,6 @@ export default function Home() {
         <SecurityTrust />
         <Pricing />
         <CtaSection />
-        <Roadmap />
       </main>
       <Footer />
       <CookieBanner />

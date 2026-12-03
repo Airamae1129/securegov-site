@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Shield } from "./Logo";
 
 export function Loader({ onDone }: { onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
@@ -21,23 +22,9 @@ export function Loader({ onDone }: { onDone: () => void }) {
       role="status"
       aria-label="Loading SecureGov"
     >
-      <svg viewBox="0 0 100 100" className="h-24 w-24" aria-hidden="true">
-        <path
-          d="M50 4 L88 19 V50 C88 74 72 88 50 96 C28 88 12 74 12 50 V19 Z"
-          fill="none" stroke="#A98BF0" strokeWidth="3" strokeLinejoin="round" className="sg-draw"
-        />
-        <g fill="none" stroke="#7C4DDB" strokeWidth="2.4" className="sg-draw-2">
-          <circle cx="50" cy="52" r="23" />
-          <ellipse cx="50" cy="52" rx="10.5" ry="23" />
-          <path d="M28 44.5 H72 M28 59.5 H72" />
-        </g>
-        <g fill="none" stroke="#FFFFFF" strokeWidth="3" className="sg-draw-3">
-          <rect x="41.5" y="52" width="17" height="15" rx="3" />
-          <path d="M44.5 52 v-5 a5.5 5.5 0 0 1 11 0 v5" />
-        </g>
-      </svg>
-      <div className="mt-6 flex overflow-hidden font-heading text-xl font-extrabold tracking-[0.3em] text-white" aria-hidden="true">
-        {"SECUREGOV".split("").map((c, i) => (
+      <Shield className="h-24 w-24 sg-glow-pulse rounded-3xl" />
+      <div className="mt-6 flex overflow-hidden font-heading text-2xl font-extrabold tracking-tight text-white" aria-hidden="true">
+        {"SecureGov".split("").map((c, i) => (
           <span
             key={i}
             className="inline-block animate-[sg-line-up_0.5s_cubic-bezier(0.22,1,0.36,1)_forwards] opacity-0"

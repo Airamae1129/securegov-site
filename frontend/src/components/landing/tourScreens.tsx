@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { chatScripts } from "@/content";
 import {
   LayoutDashboard, Activity, Bell, Layers, BarChart3, Bot, ShieldCheck, ClipboardCheck,
-  CheckCircle2, AlertTriangle, XCircle, ChevronRight,
+  CheckCircle2, AlertTriangle, XCircle, ChevronRight, Route,
 } from "lucide-react";
 
 /* ---------- shared bits ---------- */
@@ -69,10 +69,10 @@ function Card({ title, action, children, className = "", hotspot }: { title?: st
 export function DashboardScreen() {
   const mods = [
     { icon: Layers, t: "Requirements Consolidation", d: "One framework across 7 regimes" },
-    { icon: Activity, t: "Risk & Readiness", d: "Honest scores, live posture" },
+    { icon: Activity, t: "Risk & Readiness", d: "Readiness score, live posture" },
     { icon: BarChart3, t: "Strategy & Roadmap", d: "Your 12-month plan" },
     { icon: Bot, t: "Virtual Cyber Advisor", d: "Ask anything, any time" },
-    { icon: ShieldCheck, t: "Frameworks", d: "ISO 27001 · CyFun · NIS2 · CRA" },
+    { icon: ShieldCheck, t: "Frameworks", d: "ISO/IEC 27001 · CyFun · NIS2 · CRA" },
     { icon: ClipboardCheck, t: "Self-Assessment", d: "7 of 9 sections complete" },
   ];
   return (
@@ -86,7 +86,7 @@ export function DashboardScreen() {
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {mods.map((m, i) => (
-          <Card key={m.t} hotspot={i === 0 ? { label: "Every obligation merged into one prioritised control set.", className: "-right-1 -top-1" } : undefined}>
+          <Card key={m.t} hotspot={i === 0 ? { label: "Overlapping obligations merged into one prioritised control set.", className: "-right-1 -top-1" } : undefined}>
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sg-tint">
               <m.icon className="h-4.5 w-4.5 h-[18px] w-[18px] text-sg-primary" strokeWidth={1.8} />
             </div>
@@ -102,11 +102,11 @@ export function DashboardScreen() {
 export function MonitoringScreen() {
   const regs = [
     { n: "NIS2", s: 41, t: "amber" as const }, { n: "GDPR", s: 63, t: "green" as const },
-    { n: "ISO 27001", s: 52, t: "amber" as const }, { n: "CRA", s: 18, t: "red" as const },
+    { n: "ISO/IEC 27001", s: 52, t: "amber" as const }, { n: "CRA", s: 18, t: "red" as const },
   ];
   const lacking = [
     { r: "Multi-factor authentication for remote access", n: "NIS2 Art. 21", l: "Critical", s: "Not demonstrated" },
-    { r: "Incident response plan tested annually", n: "ISO 27001 A.5.26", l: "High", s: "Pending" },
+    { r: "Incident response plan tested annually", n: "ISO/IEC 27001 A.5.26", l: "High", s: "Pending" },
     { r: "Supplier security reviews", n: "GDPR Art. 28", l: "Medium", s: "Active" },
     { r: "Cryptography policy", n: "NIS2 Art. 21", l: "High", s: "Pending" },
   ];
@@ -115,7 +115,7 @@ export function MonitoringScreen() {
       <Card
         className="lg:col-span-2"
         title="Assurance score"
-        hotspot={{ label: "Honest scoring: a floor, not a ceiling — the gap is what we haven't asked about yet.", className: "right-3 top-3" }}
+        hotspot={{ label: "Readiness score: a floor, not a ceiling — the gap is what we haven't asked about yet.", className: "right-3 top-3" }}
       >
         <div className="flex flex-wrap items-center gap-6">
           <div>
@@ -245,10 +245,10 @@ export function AlertsScreen() {
 
 export function FrameworksScreen() {
   const frameworks = [
-    { n: "ISO 27001", d: "Information security management", pct: 72, c: "93 Annex A controls", tone: "green" as const, chip: "On track" },
+    { n: "ISO/IEC 27001", d: "Information security management", pct: 72, c: "Mapped from the regulation corpus", tone: "green" as const, chip: "On track" },
     { n: "CyFun", d: "CyberFundamentals · Important level", pct: 64, c: "Basic → Essential levels", tone: "purple" as const, chip: "In progress" },
     { n: "NIS2", d: "Incl. national transposition", pct: 58, c: "Art. 21 risk measures", tone: "amber" as const, chip: "Gaps found" },
-    { n: "Cyber Resilience Act", d: "Products with digital elements", pct: 41, c: "Annex I requirements", tone: "amber" as const, chip: "Early stage" },
+    { n: "Cyber Resilience Act", d: "Products with digital elements", pct: 41, c: "Requirements tracked in the corpus", tone: "amber" as const, chip: "Early stage" },
   ];
   return (
     <div>
@@ -271,14 +271,14 @@ export function FrameworksScreen() {
           </Card>
         ))}
       </div>
-      <Card title="Framework mapping" hotspot={{ label: "Implement MFA once — it evidences ISO 27001, CyFun, NIS2 and the CRA at the same time.", className: "right-3 top-3" }}>
-        <svg viewBox="0 0 640 260" className="w-full" role="img" aria-label="Diagram: MFA control maps to ISO 27001, CyFun, NIS2 and the Cyber Resilience Act">
+      <Card title="Framework mapping" hotspot={{ label: "One control, several regimes: a policy control evidences DORA, NIS2 and GDPR at once.", className: "right-3 top-3" }}>
+        <svg viewBox="0 0 640 260" className="w-full" role="img" aria-label="Diagram: the Security Policy control maps to DORA, the NIS2 Directive and GDPR">
           <defs>
             <linearGradient id="sg-sankey" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#4C1B8C" /><stop offset="1" stopColor="#0A84FF" />
             </linearGradient>
           </defs>
-          {[28, 96, 164, 232].map((y2, i) => (
+          {[44, 124, 204].map((y2, i) => (
             <path
               key={i}
               d={`M 210 130 C 330 130, 330 ${y2}, 430 ${y2}`}
@@ -290,14 +290,13 @@ export function FrameworksScreen() {
           <style>{`@keyframes sankeypulse { 0%,100% { stroke-opacity: .18; } 50% { stroke-opacity: .55; } } .sankey-flow { animation: sankeypulse 2.8s ease-in-out infinite; }`}</style>
           <g>
             <rect x="20" y="96" width="190" height="68" rx="12" fill="#4C1B8C" />
-            <text x="115" y="124" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700">Multi-Factor Auth</text>
-            <text x="115" y="144" textAnchor="middle" fill="#CFC4E4" fontSize="10">SecureGov control SG-AC-04</text>
+            <text x="115" y="124" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="700">Security Policy</text>
+            <text x="115" y="144" textAnchor="middle" fill="#CFC4E4" fontSize="10">SecureGov control GV.PO-07</text>
           </g>
           {[
-            { y: 4, t: "ISO 27001 Annex A", s: "A.5.17 Authentication" },
-            { y: 72, t: "CyFun", s: "Identity & access control" },
-            { y: 140, t: "NIS2 Article 21", s: "21(2)(j) MFA / crypto" },
-            { y: 208, t: "Cyber Resilience Act", s: "Annex I · access control" },
+            { y: 20, t: "DORA", s: "Digital Operational Resilience Act" },
+            { y: 100, t: "NIS2 Directive", s: "Art. 21 risk measures" },
+            { y: 180, t: "GDPR", s: "Art. 32 security of processing" },
           ].map((n) => (
             <g key={n.t}>
               <rect x="430" y={n.y} width="190" height="48" rx="10" fill="#fff" stroke="#E9E3F5" />
@@ -391,12 +390,84 @@ export function AdvisorScreen() {
   );
 }
 
+
+/** Concept mock-up (review item #19): not yet in the live platform, so it is labelled as a preview. */
+export function RoadmapScreen() {
+  const phases = [
+    { m: "Month 1–3", state: "Active", pct: 60, items: [
+      { a: "Appoint Cybersecurity Lead", o: "CEO", r: 6 },
+      { a: "Establish Governance Policy", o: "IT Manager", r: 5 },
+      { a: "Conduct Cyber Risk Assessment", o: "IT Manager", r: 7 },
+    ] },
+    { m: "Month 4–6", state: "Planned", pct: 0, items: [
+      { a: "Implement Technical Controls", o: "IT Manager", r: 9 },
+      { a: "Create Incident Response Plan", o: "Operations", r: 4 },
+      { a: "Data Classification Policy", o: "DPO", r: 3 },
+    ] },
+    { m: "Month 7–9", state: "Planned", pct: 0, items: [
+      { a: "Staff Cybersecurity Training", o: "HR", r: 3 },
+      { a: "Supplier Risk Management", o: "Operations", r: 4 },
+      { a: "Test Backups and BCP", o: "IT Manager", r: 3 },
+    ] },
+    { m: "Month 10–12", state: "Planned", pct: 0, items: [
+      { a: "IT Policies", o: "IT Manager", r: 2 },
+      { a: "Penetration Testing", o: "External", r: 2 },
+    ] },
+    { m: "Ongoing", state: "Continuous", pct: 0, items: [{ a: "Monitor & Improve", o: "Leadership", r: 0 }] },
+  ];
+  const closes = phases.flatMap((p) => p.items).reduce((n, i) => n + i.r, 0);
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h3 className="font-heading text-lg font-bold text-sg-text">Strategy &amp; Roadmap</h3>
+          <p className="text-xs text-sg-muted">12-month plan · prioritised by impact: the gaps that close the most requirements come first.</p>
+        </div>
+        <Chip tone="purple">Concept preview</Chip>
+      </div>
+      <div className="mb-3 grid grid-cols-3 gap-3">
+        {[
+          ["Actions on the plan", String(phases.flatMap((p) => p.items).length)],
+          ["Requirements closed when done", String(closes)],
+          ["This quarter", "3 actions · 60% done"],
+        ].map(([k, v]) => (
+          <Card key={k}>
+            <p className="text-[11px] text-sg-muted">{k}</p>
+            <p className="mt-1 font-heading text-lg font-bold text-sg-text">{v}</p>
+          </Card>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {phases.map((p, i) => (
+          <Card key={p.m} hotspot={i === 0 ? { label: "Ordered by impact — fix first what closes the most requirements.", className: "-right-1 -top-1" } : undefined}>
+            <div className="flex items-center justify-between gap-1">
+              <p className="text-xs font-bold text-sg-primary">{p.m}</p>
+              <Chip tone={p.state === "Active" ? "amber" : "purple"}>{p.state}</Chip>
+            </div>
+            <div className="mt-2"><Bar pct={p.pct} /></div>
+            <ul className="mt-2 space-y-1.5">
+              {p.items.map((it) => (
+                <li key={it.a} className="text-[11px] leading-snug">
+                  <p className="font-medium text-sg-text">{it.a}</p>
+                  <p className="text-sg-muted">{it.o}{it.r ? ` · closes ${it.r}` : ""}</p>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+      <p className="mt-3 text-[10px] text-sg-muted">Concept mock-up for illustration — not yet available in the SecureGov platform.</p>
+    </div>
+  );
+}
+
 export const SCREEN_META = [
   { id: "dashboard", label: "Dashboard", group: "OVERVIEW", icon: LayoutDashboard },
   { id: "monitoring", label: "Monitoring", group: "OVERVIEW", icon: Activity },
   { id: "alerts", label: "Alert Center", group: "OVERVIEW", icon: Bell },
   { id: "frameworks", label: "Frameworks", group: "COMPLIANCE", icon: Layers },
-  { id: "advisor", label: "Virtual Advisor", group: "AI", icon: Bot },
+  { id: "roadmap", label: "Strategy & Roadmap", group: "COMPLIANCE", icon: Route },
+  { id: "advisor", label: "Virtual Cyber Advisor", group: "AI", icon: Bot },
 ] as const;
 
 export type ScreenId = (typeof SCREEN_META)[number]["id"];
@@ -407,6 +478,7 @@ export function TourScreen({ id }: { id: ScreenId }) {
     case "monitoring": return <MonitoringScreen />;
     case "alerts": return <AlertsScreen />;
     case "frameworks": return <FrameworksScreen />;
+    case "roadmap": return <RoadmapScreen />;
     case "advisor": return <AdvisorScreen />;
   }
 }

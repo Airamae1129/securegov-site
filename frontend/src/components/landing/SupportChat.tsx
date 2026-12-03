@@ -336,7 +336,7 @@ export function SupportChat() {
                   <label className="flex items-start gap-2 text-[11px] leading-snug text-sg-violet-300/80">
                     <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)}
                       className="mt-0.5 accent-sg-violet-400" data-testid="support-handoff-consent" />
-                    I agree to CyberHealth using these details to reply to my message (GDPR).
+                    I agree to Cyberhealth using these details to reply to my message (GDPR).
                   </label>
                   <button type="submit" disabled={sending} data-testid="support-handoff-submit"
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-sg-primary py-2 text-sm font-semibold text-white transition-colors hover:bg-sg-primary-600 disabled:opacity-60">

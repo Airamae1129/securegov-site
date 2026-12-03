@@ -2,34 +2,22 @@ import { capabilities } from "@/content";
 import { SectionHeading } from "./SectionHeading";
 import { TiltCard } from "./TiltCard";
 import { Reveal } from "./Reveal";
-import { FolderLock, Layers, Bot, Route } from "lucide-react";
+import { Layers, Bot, Route } from "lucide-react";
 
-const ICONS: Record<string, typeof FolderLock> = {
-  evidence: FolderLock, frameworks: Layers, ai: Bot, strategy: Route,
+const ICONS: Record<string, typeof Layers> = {
+  frameworks: Layers, ai: Bot, strategy: Route,
 };
 
 const SPAN: Record<string, string> = {
-  evidence: "lg:col-span-5", frameworks: "lg:col-span-7", ai: "lg:col-span-5", strategy: "lg:col-span-7",
+  frameworks: "lg:col-span-4", ai: "lg:col-span-4", strategy: "lg:col-span-4",
 };
 
 function MicroAnim({ kind }: { kind: string }) {
   switch (kind) {
-    case "evidence":
-      return (
-        <div className="mt-6 flex items-center gap-3" aria-hidden="true">
-          <div className="bento-drop flex h-11 w-11 items-center justify-center rounded-lg border border-dashed border-sg-primary/40 bg-sg-tint">
-            <FolderLock className="h-5 w-5 text-sg-primary" />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <span className="bento-tag rounded-full bg-sg-green-bg px-2.5 py-0.5 text-[10px] font-semibold text-sg-green" style={{ animationDelay: "0.6s" }}>ISO 27001 A.5.15</span>
-            <span className="bento-tag rounded-full bg-sg-tint px-2.5 py-0.5 text-[10px] font-semibold text-sg-primary" style={{ animationDelay: "1.1s" }}>NIS2 Art. 21</span>
-          </div>
-        </div>
-      );
     case "frameworks":
       return (
         <div className="mt-6 flex h-16 items-end" aria-hidden="true">
-          {["ISO 27001", "ISO 42001", "NIS2", "CyFun", "GDPR"].map((f, i) => (
+          {["ISO/IEC 27001", "NIS2", "CyFun", "GDPR", "DORA"].map((f, i) => (
             <div
               key={f}
               className="bento-fan -ml-2 flex h-14 w-20 origin-bottom items-start rounded-lg border border-sg-primary/20 bg-white p-1.5 shadow-md transition-transform duration-500 first:ml-0 group-hover:rotate-0"
@@ -85,8 +73,8 @@ export function CapabilitiesBento() {
       <div className="mx-auto max-w-[1320px] px-5 md:px-8">
         <SectionHeading
           eyebrow="WHAT SECUREGOV DOES"
-          title="Everything governance needs, in one place"
-          sub="Evidence, frameworks, advice and your roadmap — automated, prioritised and explained in plain language."
+          title="Your governance essentials, in one place"
+          sub="Frameworks, advice and your roadmap — automated, prioritised and explained in plain language."
         />
         <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
           {capabilities.map((c, i) => {

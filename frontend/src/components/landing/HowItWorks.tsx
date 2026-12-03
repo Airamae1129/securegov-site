@@ -10,7 +10,7 @@ export function HowItWorks() {
         <SectionHeading
           eyebrow="HOW IT WORKS"
           title="From first question to audit-ready in five steps"
-          sub="No consultants. No spreadsheets. Just answers."
+          sub="Less reliance on consultants. No spreadsheets. Just answers."
         />
         <div className="relative mt-16">
           <motion.div

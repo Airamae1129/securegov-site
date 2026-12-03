@@ -1,24 +1,47 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { BRAND, SHIELD_SEGMENTS, SHIELD_TOP, STAR_CENTRES, starPoints } from "./brand";
+
+// Brand geometry is a 100 × 110 box with y pointing down; the scene uses units with y up.
+const S = 42;
+const tx = (x: number) => (x - 50) / S;
+const ty = (y: number) => (55 - y) / S;
+
+function shieldShape(from: number, to: number, start: [number, number]) {
+  const s = new THREE.Shape();
+  s.moveTo(tx(start[0]), ty(start[1]));
+  for (const seg of SHIELD_SEGMENTS.slice(from, to)) {
+    if (seg.c) s.bezierCurveTo(tx(seg.c[0][0]), ty(seg.c[0][1]), tx(seg.c[1][0]), ty(seg.c[1][1]), tx(seg.c[2][0]), ty(seg.c[2][1]));
+    else if (seg.q) s.quadraticCurveTo(tx(seg.q[0][0]), ty(seg.q[0][1]), tx(seg.q[1][0]), ty(seg.q[1][1]));
+  }
+  s.closePath();
+  return s;
+}
 
 function ShieldCore() {
   const spin = useRef<THREE.Group>(null!);
 
+  // Official mark: whole shield extruded in the right-half blue, the left half laid over its
+  // front face in navy, and twelve gold stars in a ring on top.
   const shieldGeo = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo(0, 1.35);
-    s.lineTo(0.98, 0.88);
-    s.lineTo(0.98, -0.12);
-    s.quadraticCurveTo(0.98, -0.92, 0, -1.38);
-    s.quadraticCurveTo(-0.98, -0.92, -0.98, -0.12);
-    s.lineTo(-0.98, 0.88);
-    s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, {
-      depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 28,
+    const g = new THREE.ExtrudeGeometry(shieldShape(0, 8, SHIELD_TOP), {
+      depth: 0.22, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3, curveSegments: 28,
     });
-    g.center();
+    g.translate(0, 0, -0.11);
     return g;
+  }, []);
+  const leftHalf = useMemo(() => new THREE.ShapeGeometry(shieldShape(4, 8, [50, 106]), 28), []);
+  const stars = useMemo(() => {
+    const geos = STAR_CENTRES.map(([cx, cy]) => {
+      const pts = starPoints(cx, cy);
+      const st = new THREE.Shape();
+      st.moveTo(tx(pts[0][0]), ty(pts[0][1]));
+      pts.slice(1).forEach(([x, y]) => st.lineTo(tx(x), ty(y)));
+      st.closePath();
+      return new THREE.ShapeGeometry(st);
+    });
+    return geos;
   }, []);
 
   const edges = useMemo(() => new THREE.EdgesGeometry(shieldGeo, 18), [shieldGeo]);
@@ -47,25 +70,19 @@ function ShieldCore() {
   return (
     <group ref={spin}>
       <mesh geometry={shieldGeo}>
-        <meshStandardMaterial color="#2A0E55" emissive="#7C4DDB" emissiveIntensity={0.45} metalness={0.55} roughness={0.28} transparent opacity={0.92} />
+        <meshStandardMaterial color={BRAND.blue} emissive={BRAND.blue} emissiveIntensity={0.35} metalness={0.35} roughness={0.35} />
+      </mesh>
+      <mesh geometry={leftHalf} position={[0, 0, 0.162]}>
+        <meshStandardMaterial color={BRAND.navy} emissive={BRAND.navy} emissiveIntensity={0.4} metalness={0.35} roughness={0.35} />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color="#A98BF0" transparent opacity={0.9} />
+        <lineBasicMaterial color="#8FA9DA" transparent opacity={0.7} />
       </lineSegments>
-      <mesh position={[0, 0.05, 0.28]}>
-        <sphereGeometry args={[0.52, 18, 14]} />
-        <meshBasicMaterial color="#CFC4E4" wireframe transparent opacity={0.55} />
-      </mesh>
-      <group position={[0, -0.18, 0.5]}>
-        <mesh>
-          <boxGeometry args={[0.4, 0.32, 0.14]} />
-          <meshStandardMaterial color="#FFFFFF" emissive="#A98BF0" emissiveIntensity={0.55} metalness={0.3} roughness={0.4} />
+      {stars.map((g, i) => (
+        <mesh key={i} geometry={g} position={[0, 0, 0.17]}>
+          <meshStandardMaterial color={BRAND.gold} emissive={BRAND.gold} emissiveIntensity={0.45} metalness={0.5} roughness={0.3} />
         </mesh>
-        <mesh position={[0, 0.2, 0]} rotation={[0, 0, 0]}>
-          <torusGeometry args={[0.13, 0.038, 10, 24, Math.PI]} />
-          <meshStandardMaterial color="#FFFFFF" emissive="#A98BF0" emissiveIntensity={0.55} metalness={0.3} roughness={0.4} />
-        </mesh>
-      </group>
+      ))}
       <mesh rotation={[Math.PI / 2.4, 0, 0]}>
         <torusGeometry args={[2.05, 0.008, 8, 128]} />
         <meshBasicMaterial color="#0A84FF" transparent opacity={0.5} />

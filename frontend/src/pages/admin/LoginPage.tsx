@@ -40,7 +40,7 @@ export function LoginPage() {
         <div className="relative flex items-center gap-3">
           <Logo variant="white" withWordmark={false} className="[&_svg]:h-10 [&_svg]:w-10" />
           <div className="leading-tight">
-            <p className="font-heading text-lg font-extrabold tracking-[0.12em] text-white">SECUREGOV</p>
+            <p className="font-heading text-xl font-extrabold tracking-tight text-white">SecureGov</p>
             <p className="font-mono text-[10px] tracking-[0.28em] text-sg-violet-400">ADMIN CONSOLE</p>
           </div>
         </div>
@@ -66,8 +66,7 @@ export function LoginPage() {
       <div className="flex flex-1 items-center justify-center px-6 py-12">
         <form onSubmit={submit} className="w-full max-w-sm" data-testid="admin-login-form">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <Logo variant="color" withWordmark={false} className="[&_svg]:h-9 [&_svg]:w-9" />
-            <p className="font-heading text-lg font-extrabold tracking-[0.12em] text-sg-primary">SECUREGOV</p>
+            <Logo variant="color" className="[&_svg]:h-9 [&_svg]:w-9" />
           </div>
           <h2 className="font-heading text-3xl font-extrabold text-sg-text">Sign in</h2>
           <p className="mt-1.5 text-sm text-sg-muted">Use your SecureGov staff account.</p>

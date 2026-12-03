@@ -1,6 +1,6 @@
 export const site = {
   name: "SecureGov",
-  company: "CyberHealth",
+  company: "Cyberhealth",
   country: "Ireland",
   url: "securegov.eu",
   email: "info@securegov.eu",
@@ -15,13 +15,12 @@ export const nav = [
   { label: "Use Cases", href: "use-cases" },
   { label: "Security", href: "security" },
   { label: "Pricing", href: "pricing" },
-  { label: "Roadmap", href: "roadmap" },
 ];
 
 export const hero = {
-  eyebrow: "BUILT IN EUROPE · FOR EUROPEAN BUSINESSES",
-  lines: ["Automated Governance.", "Instant Compliance.", "Audit-Ready."],
-  sub: "SecureGov is AI-powered governance automation for policies, risks, controls and evidence — built for European SMEs and ready for NIS2, the Cyber Resilience Act and ISO 27001.",
+  eyebrow: "FOR EUROPEAN BUSINESSES",
+  lines: ["Automated Governance.", "Continuous Compliance.", "Audit-Ready."],
+  sub: "EU cyber rules overlap and keep changing. SecureGov turns them into one clear plan your team can follow, even without a security expert.",
   tagline: "No cybersecurity team? No problem.",
   cards: [
     { label: "Compliance Index", value: "78", chip: "Medium" },
@@ -31,41 +30,35 @@ export const hero = {
   ],
 };
 
-export const frameworks = ["ISO 27001", "ISO 42001", "NIS2", "CyFun", "GDPR", "CRA", "DORA"];
+export const frameworks = ["ISO/IEC 27001", "NIS2", "CyFun", "GDPR", "CRA", "DORA"];
 
 export const problem = {
   eyebrow: "THE PROBLEM",
   title: "EU cyber rules overlap. Your time does not.",
-  body: "NIS2 and its national transpositions, the Cyber Resilience Act, DORA, GDPR, ISO 27001 — each asks for something slightly different, in slightly different words. For an SME with 10–250 staff, no security team and a real business to run, that overlap is the risk.",
-  chips: ["NIS2", "Belgian NIS2 Law", "Austrian NIS Act", "KRITIS", "CRA", "DORA", "GDPR", "ISO 27001", "Cyber Solidarity Act"],
+  body: "NIS2 and its national transpositions, the Cyber Resilience Act, DORA, GDPR, ISO/IEC 27001 — each asks for something slightly different, in slightly different words. For an SME with 10–250 staff, no security team and a real business to run, that overlap is the risk.",
+  chips: ["NIS2", "Belgian NIS2 Law", "Austrian NIS Act", "KRITIS", "CRA", "DORA", "GDPR", "ISO/IEC 27001", "Cyber Solidarity Act"],
   resolution: "One control framework",
-  resolutionSub: "SecureGov consolidates every obligation into a single, prioritised set of controls. One place. One plan.",
+  resolutionSub: "SecureGov consolidates overlapping obligations into a single, prioritised set of controls. One place. One plan.",
 };
 
 export const modules = [
-  { id: "01", name: "Requirements Consolidation", desc: "One integrated control framework across every regulation that applies to you." },
-  { id: "02", name: "Cyber Risk & Readiness Dashboard", desc: "Honest scores, live posture, and what to fix first." },
-  { id: "03", name: "Strategy Builder & Roadmap Generator", desc: "A tailored 12-month plan, sequenced by impact and effort." },
-  { id: "04", name: "Virtual Cyber Advisor", desc: "An AI compliance chatbot that answers in plain language, any time." },
+  { id: "01", name: "Requirements Consolidation", desc: "One integrated control framework across the EU frameworks that apply to you." },
+  { id: "02", name: "Cyber Risk & Readiness Dashboard", desc: "Readiness score, live posture, and what to fix first." },
+  { id: "03", name: "Strategy Builder & Roadmap Generator", desc: "A tailored 12-month plan, prioritised by impact: fix the gaps that close the most requirements first." },
+  { id: "04", name: "Virtual Cyber Advisor", desc: "An AI compliance chatbot that answers in plain language, any time. Guidance only, not legal advice." },
 ];
 
 export const capabilities = [
   {
-    id: "evidence",
-    title: "Audit Evidence Hub",
-    desc: "Upload, tag and file evidence once — reuse it across every framework.",
-    anim: "evidence",
-  },
-  {
     id: "frameworks",
     title: "Compliance Frameworks",
-    desc: "Ready-made structures for ISO 27001, ISO 42001, NIS2, CyFun and GDPR.",
+    desc: "Ready-made structures for ISO/IEC 27001, NIS2, CyFun and GDPR.",
     anim: "frameworks",
   },
   {
     id: "ai",
-    title: "AI Assistant",
-    desc: "Instant answers, templates and control-mapping help, always available.",
+    title: "Virtual Cyber Advisor",
+    desc: "Instant answers, templates and control-mapping help, always available. Guidance only, not legal advice.",
     anim: "ai",
   },
   {
@@ -78,7 +71,7 @@ export const capabilities = [
 
 export const howItWorks = [
   { step: 1, title: "Answer seven questions", desc: "About ten minutes. No preparation needed." },
-  { step: 2, title: "AI builds your risk profile", desc: "It decides which regulations apply and assembles your controls framework." },
+  { step: 2, title: "AI builds your risk profile", desc: "It identifies which regulations are likely to apply and assembles your controls framework." },
   { step: 3, title: "Self-assessment", desc: "Guided questions in plain language, with help at every step." },
   { step: 4, title: "Advisor throughout", desc: "The Virtual Cyber Advisor explains, drafts and maps controls as you go." },
   { step: 5, title: "Strategy & 12-month roadmap", desc: "A prioritised, actionable plan your board can actually read." },
@@ -88,11 +81,11 @@ export const useCases = [
   {
     id: "certification",
     title: "Certification readiness in 30 days",
-    tags: ["CyFun", "ISO 27001"],
-    problem: "Certification feels like a six-month consulting project — and it isn't obvious whether CyFun or ISO 27001 is the right fit.",
-    solution: "Pick CyFun or ISO 27001 and SecureGov builds the control set for you, then tracks every control until you're ready for the assessor.",
+    tags: ["CyFun", "ISO/IEC 27001"],
+    problem: "Certification feels like a six-month consulting project — and it isn't obvious whether CyFun or ISO/IEC 27001 is the right fit.",
+    solution: "Pick CyFun or ISO/IEC 27001 and SecureGov builds the control set for you, then tracks every control until you're ready for the assessor.",
     points: [
-      "CyFun Basic, Important or Essential — or ISO 27001",
+      "CyFun Basic, Important or Essential — or ISO/IEC 27001",
       "Statement of Applicability structured for you",
       "Readiness rises day by day as controls close",
     ],
@@ -101,7 +94,7 @@ export const useCases = [
   },
   {
     id: "gap",
-    title: "Gap analysis across every regulation",
+    title: "Gap analysis across the regulations that apply to you",
     tags: ["NIS2", "DORA", "GDPR", "CRA"],
     problem: "NIS2, DORA, GDPR, sector rules, national laws and the Cyber Resilience Act overlap — and read differently in every country.",
     solution: "Applicability rules work out which regulations and national laws apply to you, then one gap heat map shows exactly where you stand.",
@@ -118,11 +111,10 @@ export const useCases = [
     title: "Guided self-assessment",
     tags: ["Plain language"],
     problem: "Security questionnaires are written for experts, not for the people actually running the business.",
-    solution: "Plain-language questions with help at every step, and an honest score at the end — what's proven, what's missing and what hasn't been checked yet.",
+    solution: "Plain-language questions with help at every step, and a readiness score at the end — what's proven, what's missing and what hasn't been checked yet.",
     points: [
       "Seven questions build your risk profile",
       "Virtual Cyber Advisor explains each requirement",
-      "No cybersecurity team needed",
     ],
     stat: "~10 min",
     statLabel: "to your first risk profile",
@@ -132,9 +124,9 @@ export const useCases = [
     title: "A 12-month roadmap you can follow",
     tags: ["Strategy"],
     problem: "Knowing your gaps isn't a plan — and the board wants priorities, owners and dates.",
-    solution: "SecureGov turns every gap into a prioritised 12-month roadmap, sequenced by impact and effort, that your board can actually read.",
+    solution: "SecureGov turns every gap into a 12-month roadmap, prioritised by impact, that your board can actually read.",
     points: [
-      "Actions sequenced by impact and effort",
+      "Actions sequenced by measured impact",
       "Owners and milestones for every step",
       "Progress tracked month by month",
     ],
@@ -146,59 +138,67 @@ export const useCases = [
 export const securityPoints = [
   { title: "Platform Security", desc: "SecureGov enforces end-to-end encryption and role-based access controls to ensure only authorised users can access sensitive governance data." },
   { title: "Data Protection & Privacy", desc: "All customer data is processed and stored within EU jurisdictions, following strict GDPR-aligned privacy and retention principles." },
-  { title: "Governance & Compliance", desc: "The platform is designed around ISO 27001, ISO 42001, NIS2 and GDPR governance standards, providing mapped controls and audit-ready documentation." },
+  { title: "Governance & Compliance", desc: "The platform is designed around ISO/IEC 27001, the EU AI Act, NIS2 and GDPR governance standards, providing mapped controls and audit-ready documentation." },
   { title: "Operational Integrity", desc: "SecureGov maintains high-availability infrastructure with automated backups and tamper-resistant evidence storage to protect operational continuity." },
   { title: "AI Safety & Governance", desc: "AI features operate within strict guardrails, never training on customer data and always requiring human validation for generated governance artefacts." },
   { title: "Trust & Reliability", desc: "SecureGov follows a transparent governance model with clear incident reporting, enterprise-grade reliability and dedicated compliance support." },
 ];
 
-export const securityTagline = "Built in Europe. AI-driven, validated by human experts.";
+export const securityTagline = "AI-driven, validated by human experts.";
 
+// One row of four (SecureGov Pricing Strategy v2, Nov 2026). Annual billing saves 15%; prices exclude VAT.
 export const pricing = [
   {
-    name: "Starter",
-    price: "Free",
-    desc: "See where you stand today.",
-    features: ["1 entity (your organisation)", "Readiness dashboard", "Basic AI advisor", "Self-assessment", "1 framework"],
+    name: "Starter (Trial)",
+    price: "Free for 30 days",
+    desc: "Try the full Professional platform first.",
+    features: ["Full Professional feature set", "1 entity (your organisation)", "No card required", "Converts after 30 days"],
+    cta: "Start free trial",
+    highlighted: false,
+    audience: "For organisations",
+  },
+  {
+    name: "Essentials",
+    price: "EUR 399/month",
+    desc: "For the micro-SME or the consultant of one.",
+    features: ["1 entity (your organisation)", "Readiness dashboard", "Virtual Cyber Advisor", "Self-assessment", "1 framework"],
     cta: "Request Full Demo",
     highlighted: false,
+    audience: "For organisations",
   },
   {
     name: "Professional",
-    price: "from €99/month",
+    price: "EUR 699/month",
     desc: "The full platform for your whole organisation.",
-    features: ["All 4 modules", "Your whole organisation (1 entity)", "Multiple frameworks", "Strategy & roadmap generator"],
+    features: ["All 4 modules", "Your whole organisation (1 entity)", "Multiple frameworks", "Strategy & roadmap generator", "60 min expert consultation per quarter"],
     cta: "Request Full Demo",
     highlighted: true,
+    audience: "For organisations",
   },
   {
-    name: "Enterprise",
-    price: "from €499/month",
-    desc: "For groups of companies.",
-    features: ["Group of companies (multi-entity)", "Expert guidance", "Audit prep", "Internal audit support"],
+    name: "Practice Starter",
+    price: "EUR 799/month",
+    desc: "Solo consultants and small advisory practices.",
+    features: ["3 client workspaces", "Multi-client dashboard", "Shared frameworks", "Basic reporting", "Extra workspace EUR 299/month"],
     cta: "Talk to us",
     highlighted: false,
+    audience: "For consultants, vendors and law firms",
   },
 ];
+
+export const pricingNote = "All prices exclude VAT. Pay annually and save 15%.";
 
 export const cta = {
   title: "Don't wait for a cyber incident or an audit.",
   sub: "Be proactive with SecureGov.",
   sizes: ["1–10", "11–50", "51–250", "250+"],
-  frameworkOptions: ["NIS2", "ISO 27001", "GDPR", "DORA", "CRA", "ISO 42001", "CyFun"],
+  frameworkOptions: ["NIS2", "ISO/IEC 27001", "GDPR", "DORA", "CRA", "CyFun"],
 };
-
-export const roadmapItems = [
-  { title: "Automated control testing", quarter: "Q2 2027" },
-  { title: "AI-driven audit remediation", quarter: "Q2 2027" },
-  { title: "Multi-framework mapping", quarter: "Q3 2027" },
-  { title: "Continuous compliance scoring", quarter: "Q4 2027" },
-];
 
 export const chatScripts: Record<string, { q: string; a: string }> = {
   policy: {
     q: "Generate a policy section",
-    a: "Password Management (v1.3 draft)\n\nAll user accounts must be protected by unique passwords of at least 12 characters. Multi-factor authentication is required for remote access and administrator accounts. Passwords must not be reused across systems, and a password manager is provided to all staff.\n\nMapped to: ISO 27001 A.5.17 · NIS2 Art. 21(2)(j)",
+    a: "Password Management (v1.3 draft)\n\nAll user accounts must be protected by unique passwords of at least 12 characters. Multi-factor authentication is required for remote access and administrator accounts. Passwords must not be reused across systems, and a password manager is provided to all staff.\n\nMapped to: ISO/IEC 27001 · NIS2 Art. 21(2)(j)",
   },
   risk: {
     q: "Summarise a risk",
@@ -206,7 +206,7 @@ export const chatScripts: Record<string, { q: string; a: string }> = {
   },
   controls: {
     q: "Suggest controls for remote access",
-    a: "For remote access under NIS2 and ISO 27001, we recommend:\n\n1. Multi-factor authentication on all remote sessions\n2. VPN or zero-trust network access (ZTNA)\n3. Device compliance checks before connection\n4. Quarterly access reviews with sign-off\n\nAll four map to ISO 27001 A.8.20–A.8.22 and NIS2 Art. 21(2).",
+    a: "For remote access under NIS2 and ISO/IEC 27001, we recommend:\n\n1. Multi-factor authentication on all remote sessions\n2. VPN or zero-trust network access (ZTNA)\n3. Device compliance checks before connection\n4. Quarterly access reviews with sign-off\n\nAll four map to ISO/IEC 27001 A.8.20–A.8.22 and NIS2 Art. 21(2).",
   },
 };
 
@@ -217,29 +217,29 @@ export const supportChat = {
     "Hi — I'm the SecureGov support assistant. Pick a question below, type your own, or leave a message and one of the team will come back to you within one working day.",
   footnote: "Answers here are automated. Leave a message and one of the team replies personally.",
   handoffIntro:
-    "That one is best answered by a person who can look at your situation. Leave your details and one of the CyberHealth team will reply within one working day.",
+    "That one is best answered by a person who can look at your situation. Leave your details and one of the Cyberhealth team will reply within one working day.",
   fallback:
     "I'm not sure I have a good automated answer for that, and it may be specific to you. Let's get one of the team to reply personally.",
   faqs: [
     {
       id: "what",
       q: "What is SecureGov?",
-      a: "SecureGov is AI-powered governance automation for European SMEs, built in Ireland by CyberHealth. It brings policies, risks, controls and audit evidence into one place, and turns overlapping EU rules — NIS2, the Cyber Resilience Act, DORA, GDPR and ISO 27001 — into one prioritised action plan.",
+      a: "SecureGov is AI-powered governance automation for European SMEs, built in Ireland by Cyberhealth. It brings policies, risks, controls and audit evidence into one place, and turns overlapping EU rules — NIS2, the Cyber Resilience Act, DORA, GDPR and ISO/IEC 27001 — into one prioritised action plan.",
       keywords: ["what is securegov", "what does securegov", "about securegov", "what do you do", "platform", "product", "who are you", "cyberhealth"],
       action: "product-tour",
     },
     {
       id: "frameworks",
       q: "Which regulations and frameworks do you cover?",
-      a: "ISO 27001, ISO 42001, NIS2 (including national laws like the Belgian NIS2 Law, Austrian NIS Act and KRITIS), CyFun, GDPR, the Cyber Resilience Act and DORA. They're all consolidated into a single control framework, so one piece of evidence can count across several regulations.",
+      a: "ISO/IEC 27001, the EU AI Act, NIS2 (including national laws like the Belgian NIS2 Law, Austrian NIS Act and KRITIS), CyFun, GDPR, the Cyber Resilience Act and DORA. They're all consolidated into a single control framework, so one piece of evidence can count across several regulations.",
       keywords: ["regulation", "framework", "cover", "do you support", "dora", "gdpr", "cra", "cyber resilience", "42001", "kritis", "standard"],
       action: "features",
     },
     {
       id: "price",
       q: "How much does SecureGov cost?",
-      a: "Starter is free for one entity, with the readiness dashboard, a basic AI advisor, self-assessment and one framework. Professional starts from €99/month with all 4 modules and multiple frameworks for your whole organisation. Enterprise starts from €499/month for groups of companies, with expert guidance, audit prep and internal audit support.",
-      keywords: ["cost", "price", "pricing", "how much", "fee", "€", "euro", "plans", "free", "subscription", "cheap", "expensive", "per month"],
+      a: "Start with a 30-day free trial of the full Professional platform — no card required. Essentials is EUR 399/month for one entity, with the readiness dashboard, Virtual Cyber Advisor, self-assessment and one framework. Professional is EUR 699/month with all 4 modules, multiple frameworks, the strategy and roadmap generator and a 60-minute expert consultation each quarter. Consultants and law firms start with Practice Starter at EUR 799/month for 3 client workspaces. Prices exclude VAT; pay annually and save 15%.",
+      keywords: ["cost", "price", "pricing", "how much", "fee", "€", "eur", "euro", "plans", "free", "trial", "subscription", "cheap", "expensive", "per month"],
       action: "pricing",
     },
     {
@@ -252,7 +252,7 @@ export const supportChat = {
     {
       id: "start",
       q: "How does it work and how long does setup take?",
-      a: "You answer seven questions (about ten minutes, no preparation needed). SecureGov then builds your risk profile, works out which regulations apply, guides you through a plain-language self-assessment and produces a prioritised 12-month strategy and roadmap.",
+      a: "You answer seven questions (about ten minutes, no preparation needed). SecureGov then builds your risk profile, identifies which regulations are likely to apply, guides you through a plain-language self-assessment and produces a prioritised 12-month strategy and roadmap.",
       keywords: ["how does it work", "how does securegov work", "how it works", "setup", "set up", "get started", "getting started", "onboard", "how long", "minutes", "steps", "process"],
       action: "how-it-works",
     },
@@ -266,8 +266,8 @@ export const supportChat = {
     {
       id: "iso",
       q: "Can SecureGov help us get certification ready?",
-      a: "Yes — ISO 27001 or CyFun. SecureGov builds your control set, structures your Statement of Applicability and tracks every control as it closes. Most teams reach an audit-ready structure in about 30 days. The certification itself is still issued by an accredited certification body.",
-      keywords: ["iso 27001", "27001", "cyfun", "certif", "audit", "statement of applicability", "soa"],
+      a: "Yes — ISO/IEC 27001 or CyFun. SecureGov builds your control set, structures your Statement of Applicability and tracks every control as it closes. Most teams reach an audit-ready structure in about 30 days. The certification itself is still issued by an accredited certification body.",
+      keywords: ["iso 27001", "iso/iec 27001", "27001", "cyfun", "certif", "audit", "statement of applicability", "soa"],
       action: "use-cases",
     },
     {

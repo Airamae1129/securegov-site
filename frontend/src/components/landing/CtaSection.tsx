@@ -65,22 +65,22 @@ export function CtaSection() {
               <a
                 data-testid="cta-download-overview"
                 href="#cta"
-                onClick={(e) => e.preventDefault()}
+                onClick={(e) => { e.preventDefault(); document.getElementById("demo-name")?.focus(); }}
                 className="sg-glass group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-sg-violet-400/50"
-                title="Request the overview via the form"
+                title="Takes you to the form — we email the overview over"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sg-primary">
                   <FileDown className="h-5 w-5 text-white" />
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-white">Download the SecureGov overview</p>
-                  <p className="text-xs text-sg-body-dark/85">Request it via the form.</p>
+                  <p className="text-xs text-sg-body-dark/85">Ask for it in the form and we'll email it over.</p>
                 </div>
               </a>
             </Reveal>
             <Reveal delay={0.16}>
               <div className="sg-glass flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:gap-8">
-                <p className="text-sm font-semibold text-white">Contact CyberHealth</p>
+                <p className="text-sm font-semibold text-white">Contact Cyberhealth</p>
                 <a data-testid="cta-email-link" href={`mailto:${site.email}`} className="flex items-center gap-2 text-sm text-sg-violet-300 transition-colors hover:text-white">
                   <Mail className="h-4 w-4" /> {site.email}
                 </a>
@@ -150,7 +150,7 @@ export function CtaSection() {
                 <label className="mt-5 flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-sg-violet-300/80" data-testid="demo-form-consent-label">
                   <input type="checkbox" data-testid="demo-form-consent" required checked={consent} onChange={(e) => setConsent(e.target.checked)}
                     className="mt-0.5 h-4 w-4 rounded border-sg-violet-400/40 accent-[#A98BF0]" />
-                  I consent to CyberHealth contacting me about this demo request, in line with GDPR. No newsletters, no reselling.
+                  I consent to Cyberhealth contacting me about this demo request, in line with GDPR. No newsletters, no reselling.
                 </label>
 
                 {state === "error" && (

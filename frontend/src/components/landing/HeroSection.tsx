@@ -148,7 +148,7 @@ export function HeroSection({ started, onDemo }: { started: boolean; onDemo: () 
       <div className="relative mx-auto mt-14 flex max-w-[1320px] items-center gap-3 px-5 md:px-8">
         <ShieldCheck className="h-4 w-4 text-sg-violet-400" />
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-sg-violet-300/60">
-          ISO 27001 &amp; ISO 42001 certified · Hosted in EU data centres
+          ISO/IEC 27001 &amp; ISO 42001 certified · Hosted in EU data centres
         </p>
       </div>
 

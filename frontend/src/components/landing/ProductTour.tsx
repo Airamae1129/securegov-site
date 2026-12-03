@@ -19,8 +19,8 @@ export function ProductTour() {
         <SectionHeading
           dark
           eyebrow="GUIDED PRODUCT TOUR"
-          title="This is the real product. Fictional data only."
-          sub="Click through the actual SecureGov interface — every screen you see is what your team would use. Demo Company Ltd, Demo User."
+          title="See the real product in action"
+          sub="Click through the actual SecureGov interface — every screen is what your team would use. Demo data shown."
           align="center"
         />
 
@@ -47,7 +47,7 @@ export function ProductTour() {
           <div className="flex min-h-[620px] flex-col md:flex-row">
             {/* sidebar */}
             <aside className="hidden w-56 shrink-0 flex-col bg-sg-ink-900 p-4 md:flex" aria-label="Demo app navigation">
-              <Logo variant="white" className="mb-6 [&_svg]:h-7 [&_svg]:w-7 [&_span_span]:text-sm" />
+              <Logo variant="white" tagline={false} className="mb-6 [&_svg]:h-7 [&_svg]:w-7" />
               {GROUPS.map((g) => (
                 <div key={g} className="mb-4">
                   <p className="mb-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.2em] text-sg-violet-300/50">{g}</p>

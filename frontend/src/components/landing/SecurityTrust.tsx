@@ -8,7 +8,7 @@ const ICONS = [Lock, ShieldCheck, Compass, ServerCog, Bot, Landmark];
 
 // Fixed badge positions around the shield (no orbit): each one floats gently on its own beat.
 const BADGES = [
-  { b: "ISO 27001", top: "8%", left: "50%" },
+  { b: "ISO/IEC 27001", top: "8%", left: "50%" },
   { b: "ISO 42001", top: "32%", left: "92%" },
   { b: "NIS2", top: "78%", left: "84%" },
   { b: "GDPR", top: "78%", left: "16%" },
