@@ -34,7 +34,7 @@ export function Pricing() {
                   </span>
                 )}
                 {/* fixed two-line height so plan names line up across the row */}
-                <p className="min-h-[30px] font-mono text-[10px] uppercase leading-[15px] tracking-[0.16em] text-sg-violet-300/80">{p.audience}</p>
+                <p className="min-h-[30px] font-mono text-[10px] uppercase leading-[15px] tracking-[0.16em] text-sg-sky/90">{p.audience}</p>
                 <h3 className="mt-2 font-heading text-xl font-bold text-white">{p.name}</h3>
                 <p className="mt-1 min-h-[32px] text-xs text-sg-body-dark/85">{p.desc}</p>
                 <p className="mt-4 font-heading text-2xl font-extrabold text-white">{p.price}</p>

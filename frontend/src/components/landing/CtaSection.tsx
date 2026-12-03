@@ -53,7 +53,7 @@ export function CtaSection() {
       <div className="relative mx-auto grid max-w-[1320px] gap-14 px-5 md:px-8 lg:grid-cols-2">
         <div>
           <Reveal>
-            <p className="sg-eyebrow text-sg-violet-400">GET STARTED</p>
+            <p className="sg-eyebrow text-sg-sky">GET STARTED</p>
             <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[1.06] text-white sm:text-5xl">
               {cta.title}
             </h2>

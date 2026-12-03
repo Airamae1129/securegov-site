@@ -20,7 +20,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <p className="sg-eyebrow text-sg-violet-400">Product</p>
+            <p className="sg-eyebrow text-sg-sky">Product</p>
             <ul className="mt-4 space-y-2.5">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -32,7 +32,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="sg-eyebrow text-sg-violet-400">Company</p>
+            <p className="sg-eyebrow text-sg-sky">Company</p>
             <ul className="mt-4 space-y-2.5">
               {["About", "Terms", "Privacy"].map((l) => (
                 <li key={l}>

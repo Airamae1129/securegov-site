@@ -64,16 +64,16 @@ export function HeroSection({ started, onDemo }: { started: boolean; onDemo: () 
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-sg-primary/30 blur-[140px]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-5 md:px-8 lg:grid-cols-2">
         <div className={started ? "sg-lines-in" : ""}>
-          <p className="sg-eyebrow text-sg-violet-400">{hero.eyebrow}</p>
+          <p className="sg-eyebrow text-sg-sky">{hero.eyebrow}</p>
           <h1 className="mt-5 font-heading text-[clamp(40px,5.4vw,72px)] font-extrabold leading-[1.02] text-white">
             {hero.lines.map((l, i) => (
               <span key={i} className="sg-line-mask">
-                <span className={i === 1 ? "text-sg-violet-400" : ""}>{l}</span>
+                <span className={i === 1 ? "sg-text-accent" : ""}>{l}</span>
               </span>
             ))}
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-sg-body-dark md:text-lg">{hero.sub}</p>
-          <p className="mt-4 font-mono text-sm tracking-tight text-sg-electric">{hero.tagline}</p>
+          <p className="mt-4 font-mono text-sm tracking-tight text-sg-sky">{hero.tagline}</p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Magnetic>

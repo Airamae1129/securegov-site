@@ -48,7 +48,7 @@ export function UseCases() {
                     </div>
                     {/* back */}
                     <div className="absolute inset-0 flex flex-col rounded-2xl sg-gradient-bg p-6 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                      <p className="sg-eyebrow text-sg-violet-400">THE FIX</p>
+                      <p className="sg-eyebrow text-sg-sky">THE FIX</p>
                       <p className="mt-3 text-sm leading-relaxed text-sg-body-dark">{u.solution}</p>
                       <ul className="mt-4 space-y-2">
                         {u.points.map((pt) => (

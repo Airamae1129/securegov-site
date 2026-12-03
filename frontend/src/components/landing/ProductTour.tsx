@@ -146,7 +146,7 @@ export function ProductTour() {
           className="mx-auto mt-20 max-w-4xl"
           data-testid="tour-overview-video"
         >
-          <p className="sg-eyebrow text-center text-sg-violet-400">PREFER TO WATCH?</p>
+          <p className="sg-eyebrow text-center text-sg-sky">PREFER TO WATCH?</p>
           <h3 className="mt-3 text-center font-heading text-2xl font-bold text-white sm:text-3xl">
             See SecureGov in action
           </h3>

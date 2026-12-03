@@ -59,7 +59,7 @@ export function SecurityTrust() {
               })}
             </div>
             <Reveal delay={0.2}>
-              <p className="mt-10 font-heading text-lg font-bold text-sg-violet-400">{securityTagline}</p>
+              <p className="mt-10 font-heading text-lg font-bold sg-text-accent">{securityTagline}</p>
             </Reveal>
           </div>
 
