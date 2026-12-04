@@ -146,43 +146,74 @@ export const securityPoints = [
 
 export const securityTagline = "AI-driven, validated by human experts.";
 
-// One row of four (SecureGov Pricing Strategy v2, Nov 2026). Annual billing saves 15%; prices exclude VAT.
-export const pricing = [
+// Two groups of two, matching the SecureGov sign-up plan picker. Annual billing saves 15%; prices exclude VAT.
+export type PricingPlan = {
+  name: string;
+  price: string;
+  annual: string;
+  charge: string;
+  chargeTone: "trial" | "now";
+  desc: string;
+  features: string[];
+  cta: string;
+  badge?: string;
+};
+
+export const pricingGroups: { title: string; intro: string; plans: PricingPlan[] }[] = [
   {
-    name: "Starter (Trial)",
-    price: "Free for 30 days",
-    desc: "Try the full Professional platform first.",
-    features: ["Full Professional feature set", "1 entity (your organisation)", "No card required", "Converts after 30 days"],
-    cta: "Start free trial",
-    highlighted: false,
-    audience: "For organisations",
+    title: "For your own organisation",
+    intro:
+      "You run compliance for your own company and its entities. Both tiers open with a thirty-day free trial. We take your card details at signup and the first payment is taken when the trial ends.",
+    plans: [
+      {
+        name: "Essentials",
+        price: "€399",
+        annual: "€4,070 a year, saves 15%",
+        charge: "You will only be charged after the trial ends - cancel anytime",
+        chargeTone: "trial",
+        desc: "Readiness dashboard, AI advisor, self-assessment, one framework. For the micro-SME or consultant of one.",
+        features: ["1 legal entity", "1 framework"],
+        cta: "Start free trial",
+        badge: "Best match",
+      },
+      {
+        name: "Professional",
+        price: "€699",
+        annual: "€7,130 a year, saves 15%",
+        charge: "You will only be charged after the trial ends - cancel anytime",
+        chargeTone: "trial",
+        desc: "All four modules, multiple frameworks, strategy and roadmap generator, 60 minutes of expert consultation per quarter.",
+        features: ["1 legal entity", "All applicable EU regulation / frameworks", "60 minutes with an expert each quarter"],
+        cta: "Start free trial",
+      },
+    ],
   },
   {
-    name: "Essentials",
-    price: "EUR 399/month",
-    desc: "For the micro-SME or the consultant of one.",
-    features: ["1 entity (your organisation)", "Readiness dashboard", "Virtual Cyber Advisor", "Self-assessment", "1 framework"],
-    cta: "Request Full Demo",
-    highlighted: false,
-    audience: "For organisations",
-  },
-  {
-    name: "Professional",
-    price: "EUR 699/month",
-    desc: "The full platform for your whole organisation.",
-    features: ["All 4 modules", "Your whole organisation (1 entity)", "Multiple frameworks", "Strategy & roadmap generator", "60 min expert consultation per quarter"],
-    cta: "Request Full Demo",
-    highlighted: true,
-    audience: "For organisations",
-  },
-  {
-    name: "Practice Starter",
-    price: "EUR 799/month",
-    desc: "Solo consultants and small advisory practices.",
-    features: ["3 client workspaces", "Multi-client dashboard", "Shared frameworks", "Basic reporting", "Extra workspace EUR 299/month"],
-    cta: "Talk to us",
-    highlighted: false,
-    audience: "For consultants, vendors and law firms",
+    title: "For advisory practices",
+    intro:
+      "You file on behalf of client companies, each in its own workspace. These tiers are charged immediately, so your card is debited when you finish signing up.",
+    plans: [
+      {
+        name: "Practice Starter",
+        price: "€799",
+        annual: "€8,150 a year, saves 15%",
+        charge: "Charged today, when you add your card",
+        chargeTone: "now",
+        desc: "Multi-client dashboard, shared frameworks, basic reporting. Three client workspaces.",
+        features: ["Unlimited legal entities", "All applicable EU regulation / frameworks", "3 client workspaces", "Extra workspace €299 a month"],
+        cta: "Talk to us",
+      },
+      {
+        name: "Practice Growth",
+        price: "€1,999",
+        annual: "€20,390 a year, saves 15%",
+        charge: "Charged today, when you add your card",
+        chargeTone: "now",
+        desc: "White-label reports, roadmap generator, priority support. Ten client workspaces.",
+        features: ["Unlimited legal entities", "All applicable EU regulation / frameworks", "10 client workspaces", "Extra workspace €249 a month", "White-label reports"],
+        cta: "Talk to us",
+      },
+    ],
   },
 ];
 
@@ -238,7 +269,7 @@ export const supportChat = {
     {
       id: "price",
       q: "How much does SecureGov cost?",
-      a: "Start with a 30-day free trial of the full Professional platform — no card required. Essentials is EUR 399/month for one entity, with the readiness dashboard, Virtual Cyber Advisor, self-assessment and one framework. Professional is EUR 699/month with all 4 modules, multiple frameworks, the strategy and roadmap generator and a 60-minute expert consultation each quarter. Consultants and law firms start with Practice Starter at EUR 799/month for 3 client workspaces. Prices exclude VAT; pay annually and save 15%.",
+      a: "Essentials is €399 a month (one legal entity, one framework) and Professional is €699 a month (all four modules, all applicable EU frameworks, 60 minutes with an expert each quarter); both start with a 30-day free trial. For advisory practices, Practice Starter is €799 a month for 3 client workspaces and Practice Growth is €1,999 a month for 10, with white-label reports. Prices exclude VAT; pay annually and save 15%.",
       keywords: ["cost", "price", "pricing", "how much", "fee", "€", "eur", "euro", "plans", "free", "trial", "subscription", "cheap", "expensive", "per month"],
       action: "pricing",
     },
